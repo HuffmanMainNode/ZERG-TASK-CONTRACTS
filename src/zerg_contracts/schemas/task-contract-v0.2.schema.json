@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/HuffmanMainNode/ZERG-TASK-CONTRACTS/schemas/task-contract-v0.2.schema.json",
+  "title": "Zerg Runtime Task Contract 0.2.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "contract_id", "parent_intent_id", "objective", "role", "runtime_adapter", "allowed_read_paths", "allowed_write_paths", "forbidden_paths", "network_policy", "budgets", "verification_gates"],
+  "properties": {
+    "contract_version": {"const": "0.2.0"},
+    "contract_id": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"},
+    "parent_intent_id": {"type": ["string", "null"], "maxLength": 128},
+    "objective": {"type": "string", "minLength": 1, "maxLength": 4000},
+    "role": {"type": "string", "minLength": 1, "maxLength": 128},
+    "runtime_adapter": {"type": "string", "minLength": 1, "maxLength": 128},
+    "repository": {"type": "object", "additionalProperties": false, "required": ["root", "base_commit"], "properties": {"root": {"type": "string", "minLength": 1}, "base_commit": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"}}},
+    "dependencies": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "allowed_read_paths": {"$ref": "#/$defs/pathList"},
+    "allowed_write_paths": {"$ref": "#/$defs/pathList"},
+    "forbidden_paths": {"$ref": "#/$defs/pathList"},
+    "network_policy": {"type": "object", "additionalProperties": false, "required": ["mode", "allowlist"], "properties": {"mode": {"enum": ["deny_all", "allowlist"]}, "allowlist": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^(?=.{1,253}$)([A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)(\\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*$"}}}, "allOf": [{"if": {"properties": {"mode": {"const": "deny_all"}}}, "then": {"properties": {"allowlist": {"maxItems": 0}}}}, {"if": {"properties": {"mode": {"const": "allowlist"}}}, "then": {"properties": {"allowlist": {"minItems": 1}}}}]},
+    "budgets": {"type": "object", "additionalProperties": false, "required": ["max_wall_seconds", "max_tokens_in", "max_tokens_out", "max_usd", "max_spawned_children"], "properties": {"max_wall_seconds": {"type": "integer", "minimum": 1}, "max_tokens_in": {"type": "integer", "minimum": 0}, "max_tokens_out": {"type": "integer", "minimum": 0}, "max_usd": {"type": "number", "minimum": 0}, "max_spawned_children": {"type": "integer", "minimum": 0}}},
+    "verification_gates": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["gate_id", "argv", "expected_exit_codes", "required"], "properties": {"gate_id": {"type": "string", "minLength": 1}, "argv": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}, "working_directory": {"type": "string", "default": "."}, "expected_exit_codes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer"}}, "required": {"type": "boolean"}, "timeout_seconds": {"type": "integer", "minimum": 1}}}},
+    "outputs": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["kind", "path"], "properties": {"kind": {"type": "string"}, "path": {"type": "string"}}}},
+    "human_approval_required": {"type": "boolean", "default": true},
+    "created_at": {"type": "string", "format": "date-time"}
+  },
+  "$defs": {
+    "pathList": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1, "not": {"pattern": "(^/|\\\\|(^|/)\\.\\.?(/|$))"}}}
+  }
+}
