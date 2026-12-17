@@ -1,13 +1,40 @@
 # Zerg Task Contracts
 
-**Machine-readable work agreements for bounded multi-agent engineering.**  
+**Machine-readable work agreements and executable validation for bounded multi-agent engineering.**  
 Primary concern: define what a worker may do, what it must return, and how its result can be accepted.
 
 ## Abstract
 
 A task contract is the enforceable boundary between a project objective and a worker's authority. It packages task identity, context, dependencies, allowed operations, prohibited operations, resource budgets, expected outputs, acceptance criteria, evidence requirements, cancellation, and escalation.
 
-Contracts are intended to be runtime-neutral. Adapters translate them into provider-specific tool scopes and operating-system controls. A JSON document alone does not restrict a process.
+Contracts are runtime-neutral. Adapters translate them into provider-specific tool scopes and operating-system controls. A JSON document alone does not restrict a process.
+
+## Executable tooling
+
+Install from this repository:
+
+```bash
+python -m pip install .
+zerg-contract --help
+```
+
+Validate a contract:
+
+```bash
+zerg-contract validate examples/task-contract.example.json
+```
+
+The validator selects the schema from `contract_version`. Use `--schema PATH` to explicitly select a schema.
+
+Check two task contracts before concurrent dispatch:
+
+```bash
+zerg-contract check-conflicts task-a.json task-b.json --root /path/to/repository
+```
+
+The conflict checker rejects absolute paths, traversal, Windows drive paths, symlink escapes, identical write paths, and parent/child write overlaps. It resolves in-root symlink aliases before comparison.
+
+The validator rejects invalid UTF-8, malformed JSON, duplicate object keys, documents over 1 MiB, unsupported contract versions, invalid Draft 2020-12 schemas, and schema violations. Exit code 0 means the requested check passed; non-zero means rejection or invalid input.
 
 ## Contract lifecycle
 
@@ -26,7 +53,7 @@ Contracts are intended to be runtime-neutral. Adapters translate them into provi
 
 | Domain | Required design question |
 |---|---|
-| Identity | Which project, task, worker, and execution instance? |
+| Identity | Which project, task, and execution instance? |
 | Objective | What exact outcome is requested? |
 | Context | Which files, facts, and versions are authoritative? |
 | Scope | Which paths, tools, commands, and network actions are allowed? |
@@ -38,12 +65,12 @@ Contracts are intended to be runtime-neutral. Adapters translate them into provi
 | Evidence | Which logs, diffs, tests, and provenance records are required? |
 | Recovery | What checkpoint and handoff data must survive interruption? |
 
-## Repository layout
+## Schema versions
 
-- `schemas/task-contract.schema.json`: task contract JSON Schema.
-- `schemas/handoff.schema.json`: structured handoff schema.
-- `examples/task-contract.example.json`: synthetic example.
-- `docs/VALIDATION.md`: validation, semantic checks, and enforcement boundary.
+- `0.1.0`: existing contract format retained for compatibility.
+- `0.2.0`: runtime-oriented format with explicit adapter, read/write/forbidden paths, network policy, budgets, and structured verification-gate argv.
+
+Unknown versions are rejected. Schema migration is explicit; the validator does not silently rewrite contracts.
 
 ## Security invariants
 
@@ -66,17 +93,15 @@ Contracts are intended to be runtime-neutral. Adapters translate them into provi
 
 Passing layer 1 does not imply passing layers 2-5.
 
-## Example contract flow
-
-A reviewer task might receive read-only access to a patch and test instructions, no write permission, a fixed deadline, and required findings with file/line references. A code worker might receive write access only to assigned paths in an isolated workspace, no secret access, and an acceptance test suite. The two contracts are different because the roles and risk are different.
-
 ## Failure semantics
 
 Invalid, expired, over-budget, unauthorized, dependency-blocked, cancelled, or incomplete tasks must produce explicit non-success outcomes. Retries require a bounded policy and must preserve attempt lineage.
 
-## Current status
+## Current implementation status
 
-Initial schema drafts and examples. Runtime enforcement, compatibility tests, fuzzing, and a conformance suite remain separate implementation work. Do not treat schema validation as a sandbox or security certification.
+The `zerg-contract` validation and write-conflict CLI is implemented. The local unit suite has passed 13 tests. A GitHub Actions test workflow is committed; hosted CI execution has not yet been confirmed.
+
+The CLI is a contract-validation and pre-dispatch analysis tool. It is not an OS sandbox, runtime scheduler, permission enforcement engine, or independent result verifier. Those controls remain separate implementation work.
 
 ## Machine-readable interfaces and examples
 
