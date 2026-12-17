@@ -79,3 +79,13 @@ def validate_file(
     if not schema.is_file():
         raise ContractError(f"schema not found: {schema}")
     return document, validate_document(document, schema)
+
+
+RECEIPT_SCHEMA = SCHEMA_DIR / "verification-receipt.schema.json"
+
+
+def validate_receipt_file(receipt_path: str | Path) -> tuple[Any, list[str]]:
+    document = load_json(receipt_path)
+    if not RECEIPT_SCHEMA.is_file():
+        raise ContractError(f"verification receipt schema not found: {RECEIPT_SCHEMA}")
+    return document, validate_document(document, RECEIPT_SCHEMA)
