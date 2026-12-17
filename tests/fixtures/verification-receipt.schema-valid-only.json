@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "receipt_id": "4c3d1f2a-8e4d-4b2d-9b5e-7c3a1f0d9e8b",
+  "contract_id": "TASK-FIXTURE-001",
+  "patch_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "status": "VERIFIED",
+  "verified_at": "2026-12-17T00:00:00Z",
+  "verifier_id": "fixture-verifier",
+  "gate_results": [
+    {
+      "gate_id": "unit-tests",
+      "passed": true,
+      "exit_code": 0,
+      "output_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  ],
+  "signature_algorithm": "Ed25519",
+  "signing_key_id": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+}
