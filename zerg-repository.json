@@ -15,10 +15,12 @@
     "strict_json_schema_validator",
     "zerg_contract_cli",
     "deterministic_write_conflict_analysis",
-    "automated_unit_tests"
+    "automated_unit_tests",
+    "verification_receipt_schema",
+    "verification_receipt_validation_cli"
   ],
   "test_evidence": {
-    "unit_tests": "13 passed in local execution",
+    "unit_tests": "17 passed in local execution",
     "hosted_ci": "pending_confirmation",
     "adversarial_integration_tests": "not_run",
     "os_permission_enforcement": "not_implemented"
