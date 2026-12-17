@@ -97,6 +97,16 @@ Passing layer 1 does not imply passing layers 2-5.
 
 Invalid, expired, over-budget, unauthorized, dependency-blocked, cancelled, or incomplete tasks must produce explicit non-success outcomes. Retries require a bounded policy and must preserve attempt lineage.
 
+## Verification receipts
+
+The canonical Ed25519 VerificationReceipt schema is available at [schemas/verification-receipt.schema.json](schemas/verification-receipt.schema.json). Validate a receipt structurally with:
+
+```bash
+zerg-contract validate-receipt receipt.json
+```
+
+Schema validation does not verify the Ed25519 signature or establish that the verifier is trusted. Signature and trust-key verification are performed by the accepting runtime. The fixture under tests/fixtures is schema-valid only and deliberately does not contain a cryptographically valid signature.
+
 ## Current implementation status
 
 The `zerg-contract` validation and write-conflict CLI is implemented. The local unit suite has passed 13 tests. A GitHub Actions test workflow is committed; hosted CI execution has not yet been confirmed.
