@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 from .conflicts import check_conflicts
-from .validation import ContractError, validate_file
+from .validation import ContractError, validate_file, validate_receipt_file
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -20,6 +20,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     validate.add_argument("file", type=Path)
     validate.add_argument("--schema", type=Path, default=None)
+    receipt = sub.add_parser("validate-receipt", help="strictly validate a signed verification receipt document")
+    receipt.add_argument("file", type=Path)
     conflicts = sub.add_parser(
         "check-conflicts",
         help="detect overlapping write scopes between two contracts",
@@ -45,6 +47,14 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"REJECT: {error}", file=sys.stderr)
                 return 2
             print("VALID: contract conforms to the selected Draft 2020-12 schema")
+            return 0
+        if args.command == "validate-receipt":
+            _, errors = validate_receipt_file(args.file)
+            if errors:
+                for error in errors:
+                    print(f"REJECT: {error}", file=sys.stderr)
+                return 2
+            print("VALID: verification receipt conforms to the receipt schema")
             return 0
         conflicts = check_conflicts(args.contract_a, args.contract_b, args.root)
         if conflicts:
