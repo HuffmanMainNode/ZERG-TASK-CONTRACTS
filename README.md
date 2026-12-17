@@ -109,7 +109,7 @@ Schema validation does not verify the Ed25519 signature or establish that the ve
 
 ## Current implementation status
 
-The `zerg-contract` validation and write-conflict CLI is implemented. The local unit suite has passed 13 tests. A GitHub Actions test workflow is committed; hosted CI execution has not yet been confirmed.
+The `zerg-contract` validation and write-conflict CLI is implemented. The local unit suite has passed 17 tests. A GitHub Actions test workflow is committed; hosted CI execution has not yet been confirmed.
 
 The CLI is a contract-validation and pre-dispatch analysis tool. It is not an OS sandbox, runtime scheduler, permission enforcement engine, or independent result verifier. Those controls remain separate implementation work.
 
