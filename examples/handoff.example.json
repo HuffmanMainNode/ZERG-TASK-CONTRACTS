@@ -1,0 +1,26 @@
+{
+  "handoff_version": "0.1.0",
+  "task_id": "example-task-01",
+  "from_worker": "worker-example-implementer",
+  "to_worker": "worker-example-reviewer",
+  "state": "completed_unverified",
+  "completed_work": [
+    "Prepared a synthetic patch description."
+  ],
+  "artifacts": [
+    {
+      "reference": "artifacts/example.patch",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "decisions": [
+    "No real source files changed."
+  ],
+  "blockers": [],
+  "next_actions": [
+    "Review the patch against acceptance criteria."
+  ],
+  "unresolved_questions": [
+    "No runtime test evidence exists."
+  ]
+}
