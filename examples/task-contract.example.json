@@ -1,0 +1,26 @@
+{
+  "contract_version": "0.1.0",
+  "task_id": "TASK-EXAMPLE-001",
+  "parent_task_id": null,
+  "objective": "Add deterministic input validation to a local configuration parser without modifying unrelated modules.",
+  "worker_role": "implementation",
+  "inputs": [{"kind": "source_file", "reference": "src/config.py", "trust": "untrusted"}],
+  "dependencies": [],
+  "permissions": {
+    "read_paths": ["src/config.py", "tests/config/"],
+    "write_paths": ["src/config.py", "tests/config/"],
+    "network": "deny",
+    "shell": "restricted",
+    "secrets": "none"
+  },
+  "outputs": [{"kind": "patch", "description": "Minimal implementation and regression tests", "path": "patches/TASK-EXAMPLE-001.diff"}],
+  "acceptance_criteria": [
+    "Invalid configuration is rejected with a deterministic error.",
+    "Existing valid configuration tests continue to pass.",
+    "No files outside the declared write scope are modified."
+  ],
+  "resource_budget": {"max_runtime_seconds": 900, "max_parallel_children": 0, "max_cost_usd": 1.0},
+  "status_policy": "review_required",
+  "cancellation_token_ref": null,
+  "created_at": "2026-12-17T00:00:00Z"
+}
