@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Zerg Worker Handoff",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["handoff_version", "task_id", "from_worker", "state", "completed_work", "artifacts", "blockers", "next_actions"],
+  "properties": {
+    "handoff_version": {"type": "string", "const": "0.1.0"},
+    "task_id": {"type": "string"},
+    "from_worker": {"type": "string"},
+    "to_worker": {"type": ["string", "null"]},
+    "state": {"enum": ["not_started", "in_progress", "blocked", "completed_unverified", "verified", "cancelled"]},
+    "completed_work": {"type": "array", "items": {"type": "string"}},
+    "artifacts": {"type": "array", "items": {"type": "object", "required": ["reference", "digest"], "properties": {"reference": {"type": "string"}, "digest": {"type": "string"}}}},
+    "decisions": {"type": "array", "items": {"type": "string"}},
+    "blockers": {"type": "array", "items": {"type": "string"}},
+    "next_actions": {"type": "array", "items": {"type": "string"}},
+    "unresolved_questions": {"type": "array", "items": {"type": "string"}}
+  }
+}
