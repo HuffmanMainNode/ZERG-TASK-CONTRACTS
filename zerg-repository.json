@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "ecosystem": "Zerg Coding",
+  "repository": "ZERG-TASK-CONTRACTS",
+  "canonical_url": "https://github.com/HuffmanMainNode/ZERG-TASK-CONTRACTS",
+  "owner": "HuffmanMainNode",
+  "visibility": "public",
+  "role": "machine_readable_task_and_handoff_contracts",
+  "capability_status": "schema_draft",
+  "summary": "JSON Schemas and examples defining bounded work assignments, permissions, budgets, outputs, and acceptance.",
+  "provides": [
+    "task_contract_schema",
+    "handoff_schema",
+    "synthetic_examples",
+    "validation_guidance"
+  ],
+  "consumes": [
+    "zcs_requirements",
+    "runtime_capability_declarations"
+  ],
+  "related_repositories": [
+    {
+      "name": "ZERG-CODING-STANDARD",
+      "url": "https://github.com/HuffmanMainNode/ZERG-CODING-STANDARD"
+    },
+    {
+      "name": "ZERG-HIVE-CORE",
+      "url": "https://github.com/HuffmanMainNode/ZERG-HIVE-CORE"
+    },
+    {
+      "name": "ZERG-WORKER-KIT",
+      "url": "https://github.com/HuffmanMainNode/ZERG-WORKER-KIT"
+    },
+    {
+      "name": "ZERG-OBSERVATORY",
+      "url": "https://github.com/HuffmanMainNode/ZERG-OBSERVATORY"
+    }
+  ],
+  "invariants": [
+    "deny_by_default",
+    "no_self_permission_escalation",
+    "schema_validation_is_not_runtime_enforcement",
+    "cancel_and_expiry_are_first_class"
+  ],
+  "agent_entrypoints": [
+    "README.md",
+    "AGENTS.md",
+    "llms.txt",
+    "docs/ARCHITECTURE.md"
+  ],
+  "status_vocabulary": [
+    "PROPOSED",
+    "SPECIFIED",
+    "IMPLEMENTED",
+    "TESTED",
+    "RELEASED"
+  ],
+  "notes": [
+    "This descriptor is descriptive metadata, not an authorization grant.",
+    "Actual implementation and test status must be verified from source and evidence."
+  ]
+}
