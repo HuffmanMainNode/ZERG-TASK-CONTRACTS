@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/HuffmanMainNode/ZERG-TASK-CONTRACTS/schemas/task-contract.schema.json",
+  "title": "Zerg Task Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "task_id", "objective", "worker_role", "inputs", "permissions", "outputs", "acceptance_criteria", "resource_budget", "status_policy"],
+  "properties": {
+    "contract_version": {"type": "string", "const": "0.1.0"},
+    "task_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "parent_task_id": {"type": ["string", "null"]},
+    "objective": {"type": "string", "minLength": 1, "maxLength": 4000},
+    "worker_role": {"type": "string", "minLength": 1, "maxLength": 128},
+    "inputs": {"type": "array", "items": {"type": "object", "required": ["kind", "reference"], "properties": {"kind": {"type": "string"}, "reference": {"type": "string"}, "trust": {"enum": ["trusted", "untrusted", "unknown"]}}, "additionalProperties": false}},
+    "dependencies": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "permissions": {"type": "object", "additionalProperties": false, "required": ["read_paths", "write_paths", "network", "shell", "secrets"], "properties": {"read_paths": {"type": "array", "items": {"type": "string"}}, "write_paths": {"type": "array", "items": {"type": "string"}}, "network": {"enum": ["deny", "allowlisted", "approved-per-task"]}, "shell": {"enum": ["deny", "restricted", "approved-per-command"]}, "secrets": {"enum": ["none", "scoped-reference-only"]}}},
+    "outputs": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["kind", "description"], "properties": {"kind": {"type": "string"}, "description": {"type": "string"}, "path": {"type": ["string", "null"]}}, "additionalProperties": false}},
+    "acceptance_criteria": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "resource_budget": {"type": "object", "additionalProperties": false, "required": ["max_runtime_seconds", "max_parallel_children", "max_cost_usd"], "properties": {"max_runtime_seconds": {"type": "integer", "minimum": 1}, "max_parallel_children": {"type": "integer", "minimum": 0}, "max_cost_usd": {"type": "number", "minimum": 0}}},
+    "status_policy": {"enum": ["evidence_required", "review_required", "human_approval_required"]},
+    "cancellation_token_ref": {"type": ["string", "null"]},
+    "created_at": {"type": "string", "format": "date-time"}
+  }
+}
