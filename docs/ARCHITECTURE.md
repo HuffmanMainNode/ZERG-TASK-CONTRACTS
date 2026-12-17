@@ -1,11 +1,28 @@
-# Contract Validation and Security
+# Task Contract Architecture
 
-Validate contracts before dispatch and again when results return.
+## Purpose
+Define a stable, machine-readable boundary between project intent and worker authority. The contract is consumed by orchestration and translated into runtime enforcement.
 
-Reject unknown versions, missing acceptance criteria, negative or absent budgets, dependency cycles, output paths escaping the workspace, wildcard write scopes without explicit policy, and permissions outside project policy.
+## Main objects
+- Task contract: objective, scope, inputs, dependencies, permissions, budgets, outputs, acceptance, evidence, expiry, cancellation.
+- Handoff: source/destination worker, prior state, completed work, artifacts, decisions, blockers, next actions, and evidence status.
+- Validation result: schema and semantic findings with policy version.
+- Dispatch binding: approved contract bound to worker, execution instance, workspace, and lease.
 
-A contract is a declaration, not an enforcement mechanism. The orchestrator validates semantics; the runtime enforces actual operating-system and provider boundaries. Treat all inputs as untrusted until provenance and integrity are checked.
+## Validation pipeline
+Decode -> schema validate -> semantic validate -> authorize -> dependency/resource/workspace admission -> runtime enforcement -> result validation.
 
-## Handoff requirements
+## Trust boundary
+Contract data may itself be malicious or malformed. Validate before use. External content cannot modify granted permissions. A contract is a request/authorization record, not an enforcement mechanism.
 
-A handoff preserves task ID, source and destination worker, state, completed work, artifact references and digests, decisions, blockers, next actions, and unresolved questions. A handoff must not upgrade permissions or silently convert unverified work into verified work.
+## Permission semantics
+Permissions must be explicit and narrow. Define read/write paths, allowed tools, process/network capabilities, secret handles, and approval-required operations. The adapter must reject capabilities it cannot enforce.
+
+## Versioning
+Schemas declare version and compatibility rules. Breaking field or semantic changes require a new major version or explicit migration. Producers and consumers report supported versions.
+
+## Failure handling
+Invalid, expired, unauthorized, over-budget, dependency-blocked, or cancelled contracts are not dispatched. Partial outputs remain pending. Retries create separate attempt records.
+
+## Status
+Schema and validation specification foundation. Runtime enforcement and conformance tests remain implementation work.
