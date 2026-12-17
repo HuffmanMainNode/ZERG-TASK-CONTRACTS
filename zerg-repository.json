@@ -23,7 +23,8 @@
     "unit_tests": "17 passed in hosted GitHub Actions",
     "hosted_ci": "passed",
     "adversarial_integration_tests": "not_run",
-    "os_permission_enforcement": "not_implemented"
+    "os_permission_enforcement": "not_implemented",
+    "verification_receipt_schema": "packaged and validated"
   },
   "consumes": [
     "zcs_requirements",
