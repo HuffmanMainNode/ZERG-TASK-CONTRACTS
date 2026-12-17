@@ -11,7 +11,9 @@
       "gate_id": "unit-tests",
       "passed": true,
       "exit_code": 0,
-      "output_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      "output_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "stdout_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "stderr_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
     }
   ],
   "signature_algorithm": "Ed25519",
