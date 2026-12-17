@@ -64,3 +64,9 @@ def test_detects_symlink_alias_to_same_internal_target(tmp_path: Path):
     a = write(tmp_path / "a.json", contract("src/module.py"))
     b = write(tmp_path / "b.json", contract("alias/module.py"))
     assert check_conflicts(a, b, tmp_path)
+
+
+def test_normalizes_single_trailing_directory_separator(tmp_path: Path):
+    a = write(tmp_path / "a.json", contract("tests/config/"))
+    b = write(tmp_path / "b.json", contract("tests/config/file.py"))
+    assert check_conflicts(a, b, tmp_path)
