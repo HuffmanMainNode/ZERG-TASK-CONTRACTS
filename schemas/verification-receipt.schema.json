@@ -59,7 +59,9 @@
           "gate_id",
           "passed",
           "exit_code",
-          "output_sha256"
+          "output_sha256",
+          "stdout_sha256",
+          "stderr_sha256"
         ],
         "properties": {
           "gate_id": {
@@ -74,6 +76,14 @@
             "type": "integer"
           },
           "output_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "stdout_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "stderr_sha256": {
             "type": "string",
             "pattern": "^[0-9a-f]{64}$"
           }
