@@ -20,8 +20,8 @@
     "verification_receipt_validation_cli"
   ],
   "test_evidence": {
-    "unit_tests": "17 passed in local execution",
-    "hosted_ci": "pending_confirmation",
+    "unit_tests": "17 passed in hosted GitHub Actions",
+    "hosted_ci": "passed",
     "adversarial_integration_tests": "not_run",
     "os_permission_enforcement": "not_implemented"
   },
