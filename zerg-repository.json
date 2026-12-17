@@ -6,14 +6,23 @@
   "owner": "HuffmanMainNode",
   "visibility": "public",
   "role": "machine_readable_task_and_handoff_contracts",
-  "capability_status": "schema_draft",
-  "summary": "JSON Schemas and examples defining bounded work assignments, permissions, budgets, outputs, and acceptance.",
+  "capability_status": "IMPLEMENTED",
+  "summary": "Versioned task and handoff schemas with an executable strict JSON Schema validator and deterministic write-conflict CLI.",
   "provides": [
-    "task_contract_schema",
+    "task_contract_schema_v0_1",
+    "runtime_task_contract_schema_v0_2",
     "handoff_schema",
-    "synthetic_examples",
-    "validation_guidance"
+    "strict_json_schema_validator",
+    "zerg_contract_cli",
+    "deterministic_write_conflict_analysis",
+    "automated_unit_tests"
   ],
+  "test_evidence": {
+    "unit_tests": "13 passed in local execution",
+    "hosted_ci": "pending_confirmation",
+    "adversarial_integration_tests": "not_run",
+    "os_permission_enforcement": "not_implemented"
+  },
   "consumes": [
     "zcs_requirements",
     "runtime_capability_declarations"
@@ -57,6 +66,7 @@
   ],
   "notes": [
     "This descriptor is descriptive metadata, not an authorization grant.",
-    "Actual implementation and test status must be verified from source and evidence."
+    "The CLI validates contracts and detects pre-dispatch path conflicts; it does not enforce OS permissions or verify task outcomes.",
+    "Do not claim TESTED or RELEASED until adversarial integration and release gates pass."
   ]
 }
