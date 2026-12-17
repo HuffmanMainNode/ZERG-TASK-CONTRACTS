@@ -15,8 +15,10 @@ def canonical_write_path(root: Path, raw_path: str) -> Path:
         raise ContractError(
             f"write path must be repository-relative POSIX syntax: {raw_path!r}"
         )
-    raw_parts = raw_path.split("/")
-    pure = PurePosixPath(raw_path)
+    # A single trailing slash is accepted for existing directory-style contracts.
+    normalized_path = raw_path[:-1] if raw_path.endswith("/") else raw_path
+    raw_parts = normalized_path.split("/")
+    pure = PurePosixPath(normalized_path)
     if any(part in ("", ".", "..") for part in raw_parts) or pure.is_absolute():
         raise ContractError(f"write path contains an unsafe component: {raw_path!r}")
     candidate = root.joinpath(*pure.parts)
