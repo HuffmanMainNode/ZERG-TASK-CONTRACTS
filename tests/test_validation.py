@@ -70,3 +70,30 @@ def test_unknown_contract_version_fails_closed(tmp_path: Path):
     path.write_text('{"contract_version":"9.9.9"}')
     with pytest.raises(ContractError, match="unsupported"):
         validate_file(path)
+
+
+def test_verification_receipt_schema_fixture_is_valid():
+    from zerg_contracts.validation import validate_receipt_file
+    fixture = Path(__file__).parent / "fixtures" / "verification-receipt.schema-valid-only.json"
+    _, errors = validate_receipt_file(fixture)
+    assert errors == []
+
+
+def test_verification_receipt_rejects_bad_patch_digest(tmp_path: Path):
+    from zerg_contracts.validation import validate_receipt_file
+    fixture = json.loads((Path(__file__).parent / "fixtures" / "verification-receipt.schema-valid-only.json").read_text())
+    fixture["patch_sha256"] = "not-a-sha256"
+    path = tmp_path / "bad-receipt.json"
+    path.write_text(json.dumps(fixture))
+    _, errors = validate_receipt_file(path)
+    assert errors
+
+
+def test_verification_receipt_requires_gate_results(tmp_path: Path):
+    from zerg_contracts.validation import validate_receipt_file
+    fixture = json.loads((Path(__file__).parent / "fixtures" / "verification-receipt.schema-valid-only.json").read_text())
+    fixture["gate_results"] = []
+    path = tmp_path / "empty-gates.json"
+    path.write_text(json.dumps(fixture))
+    _, errors = validate_receipt_file(path)
+    assert errors
