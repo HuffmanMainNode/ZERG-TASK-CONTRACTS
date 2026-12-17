@@ -1,6 +1,7 @@
 """Deterministic, fail-closed write-path conflict analysis."""
 from __future__ import annotations
 
+import re
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -10,7 +11,7 @@ from .validation import ContractError, load_json
 def canonical_write_path(root: Path, raw_path: str) -> Path:
     if not isinstance(raw_path, str) or not raw_path.strip():
         raise ContractError("write path must be a non-empty string")
-    if "\\" in raw_path or raw_path.startswith("/"):
+    if "\\" in raw_path or raw_path.startswith("/") or re.match(r"^[A-Za-z]:", raw_path):
         raise ContractError(
             f"write path must be repository-relative POSIX syntax: {raw_path!r}"
         )
