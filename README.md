@@ -77,3 +77,14 @@ Invalid, expired, over-budget, unauthorized, dependency-blocked, cancelled, or i
 ## Current status
 
 Initial schema drafts and examples. Runtime enforcement, compatibility tests, fuzzing, and a conformance suite remain separate implementation work. Do not treat schema validation as a sandbox or security certification.
+
+## Machine-readable interfaces and examples
+
+- [Task contract schema](schemas/task-contract.schema.json).
+- [Handoff schema](schemas/handoff.schema.json).
+- [Task contract example](examples/task-contract.example.json).
+- [Handoff example](examples/handoff.example.json).
+- [Validation and enforcement specification](docs/VALIDATION.md).
+- [Repository descriptor](zerg-repository.json), [agent contract](AGENTS.md), and [LLM index](llms.txt).
+
+Schema validation is only the first layer. Semantic policy, admission, runtime enforcement, and result verification remain separate.
