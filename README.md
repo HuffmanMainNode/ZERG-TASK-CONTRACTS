@@ -123,7 +123,7 @@ Schema validation does not verify the Ed25519 signature or establish that the ve
 
 The `zerg-contract` CLI now provides strict JSON/schema validation, duplicate-key rejection, receipt-schema validation, write-conflict analysis, and a Base Camp Rusty TOML import adapter. The adapter validates Rusty task sections and fields, rejects unsafe path/network/tool settings, emits a conservative ZERG JSON contract, validates it against the canonical schema, and refuses to overwrite existing output.
 
-Hosted validation passed on exact commit `7e8cd17ca1498b8cb6005ccf5c1ecdc6f1550f6d` ([test run 53095528229](https://github.com/HuffmanMainNode/ZERG-TASK-CONTRACTS/actions/runs/53095528229)). The independent package workflow also passed, building and installing the wheel and uploading source/wheel/SBOM/checksums ([run 53095528184](https://github.com/HuffmanMainNode/ZERG-TASK-CONTRACTS/actions/runs/53095528184)).
+Hosted validation passed on exact commit `d8d323519dc7ea49e871fb3d0b4e726843277375` ([test run 53095835012](https://github.com/HuffmanMainNode/ZERG-TASK-CONTRACTS/actions/runs/53095835012)). The independent package workflow also passed, building and installing the wheel and uploading source/wheel/SBOM/checksums ([run 53095835061](https://github.com/HuffmanMainNode/ZERG-TASK-CONTRACTS/actions/runs/53095835061)).
 
 The CLI remains a contract-validation and pre-dispatch analysis tool. It is not an OS sandbox, runtime scheduler, permission enforcement engine, or independent result verifier. The Rusty adapter is a format bridge, not execution authority. Those controls remain separate implementation work.
 
