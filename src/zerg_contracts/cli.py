@@ -27,7 +27,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     import_rusty.add_argument("file", type=Path)
     import_rusty.add_argument("--output", type=Path, required=True)
-    receipt = sub.add_parser("validate-receipt", help="strictly validate a signed verification receipt document")
+    receipt = sub.add_parser(
+        "validate-receipt",
+        help="strictly validate a signed verification receipt document",
+    )
     receipt.add_argument("file", type=Path)
     conflicts = sub.add_parser(
         "check-conflicts",
