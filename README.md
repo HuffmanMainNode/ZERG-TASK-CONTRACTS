@@ -22,6 +22,10 @@ Validate a contract:
 
 ```bash
 zerg-contract validate examples/task-contract.example.json
+
+# Convert a Base Camp Rusty TOML task into a validated ZERG contract
+zerg-contract import-rusty tasks/research-task.toml --output tasks/research-task.contract.json
+zerg-contract validate tasks/research-task.contract.json
 ```
 
 The validator selects the schema from `contract_version`. Use `--schema PATH` to explicitly select a schema.
@@ -35,6 +39,14 @@ zerg-contract check-conflicts task-a.json task-b.json --root /path/to/repository
 The conflict checker rejects absolute paths, traversal, Windows drive paths, symlink escapes, identical write paths, and parent/child write overlaps. It resolves in-root symlink aliases before comparison.
 
 The validator rejects invalid UTF-8, malformed JSON, duplicate object keys, documents over 1 MiB, unsupported contract versions, invalid Draft 2020-12 schemas, and schema violations. Exit code 0 means the requested check passed; non-zero means rejection or invalid input.
+
+## Base Camp Rusty adapter
+
+`zerg-contract import-rusty` imports the strict task TOML emitted by HUFFMAN-LINUX-BASE-CAMP Rusty and validates the resulting JSON against the ZERG 0.1.0 schema before writing it. The adapter preserves task identity, objective, worker role, workspace/target references, allowed read paths, forbidden paths, acceptance criteria, deliverables and runtime/output budgets.
+
+The adapter is deliberately conservative: it emits no write-path grants, network access, shell access, or secret references; it requires human approval; it rejects non-empty tool grants rather than silently dropping them; and it refuses to overwrite an existing output. This is a format adapter, not an executor or sandbox. Runtime enforcement remains the responsibility of the accepting worker/runtime.
+
+See [Rusty adapter mapping and limits](docs/RUSTY-ADAPTER.md).
 
 ## Contract lifecycle
 
