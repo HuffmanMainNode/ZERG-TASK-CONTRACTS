@@ -70,3 +70,28 @@ def test_normalizes_single_trailing_directory_separator(tmp_path: Path):
     a = write(tmp_path / "a.json", contract("tests/config/"))
     b = write(tmp_path / "b.json", contract("tests/config/file.py"))
     assert check_conflicts(a, b, tmp_path)
+
+
+def test_detects_case_insensitive_conflicts_portably(tmp_path: Path):
+    a = write(tmp_path / "a.json", contract("src/Module.py"))
+    b = write(tmp_path / "b.json", contract("src/module.py"))
+    assert check_conflicts(a, b, tmp_path)
+
+
+@pytest.mark.parametrize(
+    "unsafe",
+    [
+        "payload.bin:alternate-stream",
+        "folder/trailing.",
+        "folder/trailing ",
+        "CON.txt",
+        "NUL",
+        "COM1.log",
+        "LPT9",
+    ],
+)
+def test_rejects_windows_nonportable_path_components(tmp_path: Path, unsafe: str):
+    a = write(tmp_path / "a.json", contract(unsafe))
+    b = write(tmp_path / "b.json", contract("safe/file"))
+    with pytest.raises(ContractError, match="non-portable"):
+        check_conflicts(a, b, tmp_path)
