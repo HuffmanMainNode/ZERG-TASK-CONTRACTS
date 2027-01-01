@@ -62,3 +62,10 @@ Implementations should test malformed payloads, unknown schema versions, missing
 ## 6. Validation report
 
 Each validation run should record implementation version, schema version, test environment, command, test identifiers, result, exit status, and limitations. If no executable validation was run, state NOT_RUN. Do not report a schema as secure solely because it passes a validator.
+
+
+## Worker capability declarations
+
+Task Contract 0.2.0 may declare an optional unique list of required capability identifiers. This list is a dispatch-matching requirement, not an authorization grant. A worker's registered capability set must contain every required identifier before Hive may lease the task. The worker's capability declaration is an operator-provided claim; it is not proof of competence, trust, or permission to access a resource.
+
+Adapters and the runtime policy layer remain responsible for checking whether a capability is actually available and authorized. Missing capabilities must result in the task remaining undispatched, not silent fallback to a general worker. Capability identifiers should be stable, namespaced strings such as language.test, repo.patch, or security.review.
