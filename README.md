@@ -123,3 +123,8 @@ The CLI is a contract-validation and pre-dispatch analysis tool. It is not an OS
 - [Repository descriptor](zerg-repository.json), [agent contract](AGENTS.md), and [LLM index](llms.txt).
 
 Schema validation is only the first layer. Semantic policy, admission, runtime enforcement, and result verification remain separate.
+
+
+## Portable write-path policy
+
+The conflict checker rejects traversal, absolute/drive paths, alternate data streams, Windows reserved device names, and trailing-dot/space aliases. It compares normalized Unicode path components case-insensitively to prevent false disjointness on case-insensitive filesystems. This is intentionally conservative on Linux as well. This remains pre-dispatch analysis, not an OS authorization boundary; execution-time enforcement is still required.
