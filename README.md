@@ -68,7 +68,7 @@ The validator rejects invalid UTF-8, malformed JSON, duplicate object keys, docu
 ## Schema versions
 
 - `0.1.0`: existing contract format retained for compatibility.
-- `0.2.0`: runtime-oriented format with explicit adapter, read/write/forbidden paths, network policy, budgets, and structured verification-gate argv.
+- `0.2.0`: runtime-oriented format with explicit adapter, read/write/forbidden paths, network policy, budgets, structured verification-gate argv, and optional required worker capability identifiers. Hive checks that a worker's declared capability set contains all requirements before leasing; declarations are not proof of competence or authorization.
 
 Unknown versions are rejected. Schema migration is explicit; the validator does not silently rewrite contracts.
 
