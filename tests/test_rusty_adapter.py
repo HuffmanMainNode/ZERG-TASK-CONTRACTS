@@ -98,7 +98,7 @@ def test_allowed_path_must_remain_inside_workspace(tmp_path: Path) -> None:
 def test_windows_style_path_is_rejected(tmp_path: Path) -> None:
     source = write_task(
         tmp_path,
-        VALID_RUSTY_TASK.replace("./workspace/docs", r"..\outside"),
+        VALID_RUSTY_TASK.replace("./workspace/docs", r"..\\outside"),
     )
     with pytest.raises(ContractError, match="unsafe relative path"):
         build_rusty_contract(source)
