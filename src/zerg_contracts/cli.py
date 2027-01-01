@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from .conflicts import check_conflicts
+from .rusty_adapter import export_rusty_task
 from .validation import ContractError, validate_file, validate_receipt_file
 
 
@@ -20,6 +21,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     validate.add_argument("file", type=Path)
     validate.add_argument("--schema", type=Path, default=None)
+    import_rusty = sub.add_parser(
+        "import-rusty",
+        help="convert a Rusty task TOML file into a validated ZERG contract",
+    )
+    import_rusty.add_argument("file", type=Path)
+    import_rusty.add_argument("--output", type=Path, required=True)
     receipt = sub.add_parser("validate-receipt", help="strictly validate a signed verification receipt document")
     receipt.add_argument("file", type=Path)
     conflicts = sub.add_parser(
@@ -47,6 +54,10 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"REJECT: {error}", file=sys.stderr)
                 return 2
             print("VALID: contract conforms to the selected Draft 2020-12 schema")
+            return 0
+        if args.command == "import-rusty":
+            export_rusty_task(args.file, args.output)
+            print(f"EXPORTED: validated ZERG contract written to {args.output}")
             return 0
         if args.command == "validate-receipt":
             _, errors = validate_receipt_file(args.file)
